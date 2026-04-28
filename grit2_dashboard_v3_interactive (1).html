@@ -1,0 +1,351 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.db{padding:1.25rem 0 2rem}
+.top-bar{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:8px}
+.top-bar h1{font-size:19px;font-weight:500;color:var(--color-text-primary)}
+.top-bar p{font-size:12px;color:var(--color-text-secondary);margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#EAF3DE;color:#3B6D11;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:#639922}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.1rem}
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:13px 15px;position:relative}
+.kpi-lbl{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.kpi-num{font-size:26px;font-weight:500;line-height:1;color:var(--color-text-primary)}
+.kpi-foot{font-size:11px;margin-top:4px}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.1rem;align-items:center}
+.fbtn{font-size:12px;padding:5px 13px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:all .15s}
+.fbtn:hover{background:var(--color-background-secondary)}
+.fbtn.active{background:#185FA5;color:#fff;border-color:#185FA5}
+.abtn{font-size:12px;padding:5px 13px;border-radius:20px;border:0.5px solid var(--color-border-secondary);cursor:pointer}
+.row2{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-bottom:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.15rem}
+.card h2{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.85rem}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem}
+.card-hdr h2{margin-bottom:0}
+.mini-btn{font-size:11px;padding:3px 9px;border-radius:12px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer}
+.mini-btn.on{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:11px;color:var(--color-text-secondary)}
+.ld{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:3px;vertical-align:middle}
+.sec-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.sec-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px}
+.sec-title{font-size:10px;color:var(--color-text-tertiary);margin-bottom:4px}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;cursor:pointer;border:0.5px solid transparent;transition:border-color .15s}
+.slot-card:hover{border-color:var(--color-border-secondary)}
+.slot-card.sel{border:1.5px solid #185FA5;background:var(--color-background-info)}
+.slot-time{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:1px}
+.slot-sub{font-size:10px;color:var(--color-text-secondary);margin-bottom:7px}
+.slot-nums{display:flex;gap:10px}
+.sn-item{text-align:center}
+.sn-val{font-size:15px;font-weight:500}
+.sn-lbl{font-size:10px;color:var(--color-text-tertiary);margin-top:1px}
+.hbar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.hbar-lbl{font-size:11px;color:var(--color-text-primary);width:130px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar-track{flex:1;height:16px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:3px}
+.hbar-pct{font-size:10px;color:var(--color-text-secondary);width:34px;text-align:right;flex-shrink:0}
+.trend-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.trend-time{font-size:11px;color:var(--color-text-secondary);width:60px;flex-shrink:0}
+.action-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:1rem;padding-top:.85rem;border-top:0.5px solid var(--color-border-tertiary)}
+.act-btn{font-size:12px;padding:6px 13px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer}
+.act-btn:hover{background:var(--color-background-secondary)}
+.stat-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:12px;font-weight:500}
+</style>
+
+<div class="db">
+  <div class="top-bar">
+    <div>
+      <h1>GRIT 2 Exam — Attendance Dashboard</h1>
+      <p>Annamacharya University &nbsp;·&nbsp; 25 April 2026 &nbsp;·&nbsp; 4 slots · 8 sections · 504 students</p>
+    </div>
+    <div class="pill"><span class="pill-dot"></span>Live roster</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-lbl">Registered</div>
+      <div class="kpi-num">504</div>
+      <div class="kpi-foot" style="color:var(--color-text-tertiary)">all slots combined</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Present</div>
+      <div class="kpi-num" style="color:#0F6E56">457</div>
+      <div class="kpi-foot" style="color:#0F6E56">90.7% overall rate</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Absent</div>
+      <div class="kpi-num" style="color:#A32D2D">47</div>
+      <div class="kpi-foot" style="color:#A32D2D">9.3% absentee rate</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Best slot</div>
+      <div class="kpi-num" style="font-size:18px;padding-top:5px">9:30 AM</div>
+      <div class="kpi-foot" style="color:#0F6E56">Sec 2 · 97.1% present</div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <span style="font-size:11px;color:var(--color-text-tertiary);margin-right:2px">Filter slot:</span>
+    <button class="fbtn active" onclick="filterSlot(this,'all')">All slots</button>
+    <button class="fbtn" onclick="filterSlot(this,'0')">9:30 AM</button>
+    <button class="fbtn" onclick="filterSlot(this,'1')">11:00 AM</button>
+    <button class="fbtn" onclick="filterSlot(this,'2')">1:30 PM</button>
+    <button class="fbtn" onclick="filterSlot(this,'3')">3:00 PM</button>
+    <span style="margin-left:6px;margin-right:2px;font-size:11px;color:var(--color-text-tertiary)">View:</span>
+    <button class="fbtn active" id="viewP" onclick="toggleView('present')">Present</button>
+    <button class="fbtn" id="viewA" onclick="toggleView('absent')">Absent</button>
+    <button class="fbtn" id="viewB" onclick="toggleView('both')">Both</button>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <div class="card-hdr">
+        <h2>Slot-wise attendance</h2>
+        <div style="display:flex;gap:5px">
+          <button class="mini-btn on" id="typeGrp" onclick="setChartType('grouped')">Grouped</button>
+          <button class="mini-btn" id="typeStk" onclick="setChartType('stacked')">Stacked</button>
+        </div>
+      </div>
+      <div class="leg">
+        <span><span class="ld" style="background:#1D9E75"></span>Present</span>
+        <span><span class="ld" style="background:#E24B4A"></span>Absent</span>
+      </div>
+      <div style="position:relative;width:100%;height:210px">
+        <canvas id="c1" role="img" aria-label="Bar chart of present vs absent per slot">Slot attendance bar chart.</canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Section 1 vs Section 2</h2>
+      <div class="sec-compare" id="secComp"></div>
+      <div style="margin-top:10px;position:relative;width:100%;height:130px">
+        <canvas id="c2" role="img" aria-label="Radar chart comparing section 1 and section 2 attendance">Section comparison radar.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="row3">
+    <div class="card">
+      <div class="card-hdr">
+        <h2>Attendance % across the day</h2>
+      </div>
+      <div id="trendViz"></div>
+      <div class="action-row">
+        <button class="act-btn" onclick="sendPrompt('Which slot had the most absences and what could be the reason?')">Why high absences? ↗</button>
+        <button class="act-btn" onclick="sendPrompt('Compare Section 1 and Section 2 attendance for all slots in detail')">Compare sections ↗</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">
+        <h2>Program-wise rate</h2>
+        <button class="mini-btn on" id="sortRate" onclick="sortProg('rate')">By rate</button>
+      </div>
+      <div id="progBars"></div>
+      <div class="action-row">
+        <button class="act-btn" onclick="sendPrompt('Which program has the lowest attendance and what action should be taken?')">Flag low attendance ↗</button>
+        <button class="act-btn" onclick="sendPrompt('Give a detailed program-wise attendance summary for GRIT 2 exam')">Full report ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr">
+      <h2>Slot cards — click to highlight</h2>
+      <div style="display:flex;gap:5px">
+        <button class="act-btn" onclick="sendPrompt('Export slot-wise attendance summary as a table')">Export summary ↗</button>
+        <button class="act-btn" onclick="sendPrompt('Which room had more absences overall, E507 or E508?')">Room analysis ↗</button>
+      </div>
+    </div>
+    <div class="slot-grid" id="slotCards"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const slots=[
+  {label:'9:30 AM',s1:{present:59,absent:9},s2:{present:69,absent:1}},
+  {label:'11:00 AM',s1:{present:58,absent:11},s2:{present:65,absent:2}},
+  {label:'1:30 PM',s1:{present:49,absent:12},s2:{present:60,absent:0}},
+  {label:'3:00 PM',s1:{present:42,absent:12},s2:{present:55,absent:0}},
+];
+const progs=[
+  {name:'Applied Gen AI Dev',present:105,absent:8},
+  {name:'Quantitative Reasoning',present:105,absent:7},
+  {name:'SQL',present:88,absent:4},
+  {name:'Computational Thinking',present:68,absent:8},
+  {name:'CS Fundamentals',present:64,absent:7},
+  {name:'UI Engineering',present:21,absent:8},
+  {name:'Server Side Engg',present:6,absent:5},
+];
+
+let currentSlot='all', currentView='present', chartType='grouped';
+
+const combinedP=slots.map(s=>s.s1.present+s.s2.present);
+const combinedA=slots.map(s=>s.s1.absent+s.s2.absent);
+
+const ctx1=document.getElementById('c1').getContext('2d');
+let chart1=new Chart(ctx1,{
+  type:'bar',
+  data:{
+    labels:slots.map(s=>s.label),
+    datasets:[
+      {label:'Present',data:combinedP,backgroundColor:'#1D9E75',borderRadius:4,borderSkipped:false},
+      {label:'Absent',data:combinedA,backgroundColor:'#E24B4A',borderRadius:4,borderSkipped:false},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y}`}}},
+    scales:{
+      x:{stacked:false,grid:{display:false},ticks:{font:{size:11},color:'#888780'}},
+      y:{stacked:false,beginAtZero:true,grid:{color:'rgba(136,135,128,0.12)'},ticks:{font:{size:11},color:'#888780'},border:{dash:[3,3]}}
+    }
+  }
+});
+
+const ctx2=document.getElementById('c2').getContext('2d');
+new Chart(ctx2,{
+  type:'radar',
+  data:{
+    labels:slots.map(s=>s.label),
+    datasets:[
+      {label:'Sec 1',data:slots.map(s=>Math.round(s.s1.present/(s.s1.present+s.s1.absent)*100)),borderColor:'#185FA5',backgroundColor:'rgba(24,95,165,0.08)',pointBackgroundColor:'#185FA5',pointRadius:3,borderWidth:1.5},
+      {label:'Sec 2',data:slots.map(s=>Math.round(s.s2.present/(s.s2.present+s.s2.absent)*100)),borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.08)',pointBackgroundColor:'#1D9E75',pointRadius:3,borderWidth:1.5},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{r:{min:50,max:100,ticks:{font:{size:9},stepSize:10,backdropColor:'transparent',color:'#888780'},grid:{color:'rgba(136,135,128,0.15)'},angleLines:{color:'rgba(136,135,128,0.15)'},pointLabels:{font:{size:10},color:'#888780'}}}
+  }
+});
+
+function filterSlot(btn,idx){
+  document.querySelectorAll('.fbtn').forEach(b=>{ if(['all','0','1','2','3'].includes(b.getAttribute('onclick').match(/'([^']+)'/g)?.[1]?.replace(/'/g,''))) b.classList.remove('active'); });
+  btn.classList.add('active');
+  currentSlot=idx;
+  updateChart();
+  document.querySelectorAll('.slot-card').forEach((c,i)=>{
+    c.classList.toggle('sel', idx!=='all' && i===parseInt(idx));
+  });
+}
+
+function toggleView(v){
+  currentView=v;
+  ['viewP','viewA','viewB'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(v==='present'?'viewP':v==='absent'?'viewA':'viewB').classList.add('active');
+  updateChart();
+}
+
+function setChartType(t){
+  chartType=t;
+  document.getElementById('typeGrp').classList.toggle('on',t==='grouped');
+  document.getElementById('typeStk').classList.toggle('on',t==='stacked');
+  chart1.options.scales.x.stacked=t==='stacked';
+  chart1.options.scales.y.stacked=t==='stacked';
+  chart1.update();
+}
+
+function updateChart(){
+  const idxList=currentSlot==='all'?[0,1,2,3]:[parseInt(currentSlot)];
+  const labels=idxList.map(i=>slots[i].label);
+  const pData=idxList.map(i=>combinedP[i]);
+  const aData=idxList.map(i=>combinedA[i]);
+  chart1.data.labels=labels;
+  if(currentView==='present'){
+    chart1.data.datasets=[{label:'Present',data:pData,backgroundColor:'#1D9E75',borderRadius:4,borderSkipped:false}];
+  } else if(currentView==='absent'){
+    chart1.data.datasets=[{label:'Absent',data:aData,backgroundColor:'#E24B4A',borderRadius:4,borderSkipped:false}];
+  } else {
+    chart1.data.datasets=[
+      {label:'Present',data:pData,backgroundColor:'#1D9E75',borderRadius:4,borderSkipped:false},
+      {label:'Absent',data:aData,backgroundColor:'#E24B4A',borderRadius:4,borderSkipped:false},
+    ];
+  }
+  chart1.update();
+}
+
+const secComp=document.getElementById('secComp');
+slots.forEach(s=>{
+  const t1=s.s1.present+s.s1.absent,t2=s.s2.present+s.s2.absent;
+  const p1=Math.round(s.s1.present/t1*100),p2=Math.round(s.s2.present/t2*100);
+  secComp.innerHTML+=`<div class="sec-box">
+    <div class="sec-title">${s.label}</div>
+    <div class="sec-row"><span style="color:var(--color-text-secondary);font-size:11px">Sec 1</span><span style="font-weight:500;color:${p1>=90?'#0F6E56':'#A32D2D'}">${p1}%</span></div>
+    <div class="sec-row" style="margin-top:3px"><span style="color:var(--color-text-secondary);font-size:11px">Sec 2</span><span style="font-weight:500;color:${p2>=90?'#0F6E56':'#A32D2D'}">${p2}%</span></div>
+  </div>`;
+});
+
+const trend=document.getElementById('trendViz');
+slots.forEach(s=>{
+  const tot=(s.s1.present+s.s1.absent)+(s.s2.present+s.s2.absent);
+  const pres=s.s1.present+s.s2.present;
+  const pct=Math.round(pres/tot*100);
+  const col=pct>=93?'#1D9E75':pct>=85?'#BA7517':'#E24B4A';
+  trend.innerHTML+=`<div class="trend-row">
+    <div class="trend-time">${s.label}</div>
+    <div style="flex:1;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;height:22px">
+      <div style="width:${pct}%;background:${col};height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px">
+        <span style="font-size:10px;font-weight:500;color:#fff">${pct}%</span>
+      </div>
+    </div>
+    <span style="font-size:11px;font-weight:500;color:${col};width:36px;text-align:right">${pct}%</span>
+  </div>`;
+});
+
+function renderProg(sortKey){
+  const prog=document.getElementById('progBars');
+  prog.innerHTML='';
+  const sorted=[...progs].sort((a,b)=>{
+    if(sortKey==='rate') return Math.round(b.present/(b.present+b.absent)*100)-Math.round(a.present/(a.present+a.absent)*100);
+    return (b.present+b.absent)-(a.present+a.absent);
+  });
+  sorted.forEach(p=>{
+    const tot=p.present+p.absent;
+    const pct=Math.round(p.present/tot*100);
+    const col=pct>=90?'#1D9E75':pct>=75?'#BA7517':'#E24B4A';
+    prog.innerHTML+=`<div class="hbar-row">
+      <div class="hbar-lbl" title="${p.name}">${p.name}</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${col}"></div></div>
+      <div class="hbar-pct">${pct}%</div>
+    </div>`;
+  });
+}
+renderProg('rate');
+
+function sortProg(key){
+  document.getElementById('sortRate').classList.add('on');
+  renderProg(key);
+}
+
+const slotCards=document.getElementById('slotCards');
+slots.forEach((s,i)=>{
+  const tot=(s.s1.present+s.s1.absent)+(s.s2.present+s.s2.absent);
+  const pres=s.s1.present+s.s2.present;
+  const abs=s.s1.absent+s.s2.absent;
+  const pct=Math.round(pres/tot*100);
+  const col=pct>=93?'#0F6E56':pct>=85?'#854F0B':'#791F1F';
+  const div=document.createElement('div');
+  div.className='slot-card';
+  div.onclick=()=>{
+    document.querySelectorAll('.slot-card').forEach(c=>c.classList.remove('sel'));
+    div.classList.toggle('sel');
+    filterSlot({classList:{add:()=>{},remove:()=>{}},getAttribute:()=>`'${i}'`},String(i));
+  };
+  div.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div><div class="slot-time">${s.label}</div><div class="slot-sub">E507 + E508 &nbsp;·&nbsp; ${tot} registered</div></div>
+    <div style="font-size:18px;font-weight:500;color:${col}">${pct}%</div>
+  </div>
+  <div style="margin:7px 0 4px;height:5px;background:var(--color-background-primary);border-radius:3px;overflow:hidden">
+    <div style="height:100%;width:${pct}%;background:${col};border-radius:3px"></div>
+  </div>
+  <div class="slot-nums">
+    <div class="sn-item"><div class="sn-val" style="color:#0F6E56">${pres}</div><div class="sn-lbl">Present</div></div>
+    <div class="sn-item"><div class="sn-val" style="color:#A32D2D">${abs}</div><div class="sn-lbl">Absent</div></div>
+    <div class="sn-item"><div class="sn-val" style="color:var(--color-text-secondary)">${s.s1.present}/${s.s1.absent}</div><div class="sn-lbl">Sec1 P/A</div></div>
+    <div class="sn-item"><div class="sn-val" style="color:var(--color-text-secondary)">${s.s2.present}/${s.s2.absent}</div><div class="sn-lbl">Sec2 P/A</div></div>
+  </div>`;
+  slotCards.appendChild(div);
+});
+</script>
